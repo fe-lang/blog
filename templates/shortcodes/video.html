@@ -1,0 +1,9 @@
+{# Embed an MP4 video. Nothing is downloaded until the reader presses play.
+Usage in Markdown: {{ video(src="https://…/demo.mp4", poster="https://…/poster.jpg", title="…") }} #}
+<video controls preload="none" playsinline
+  {% if poster %}poster="{{ poster }}"{% endif %}
+  title="{{ title | default(value='Video') }}"
+  style="display: block; width: 100%; aspect-ratio: 16 / 9; margin: 1.5em 0; background: #000;">
+  <source src="{{ src }}" type="video/mp4">
+  <a href="{{ src }}">Watch the video</a>
+</video>
